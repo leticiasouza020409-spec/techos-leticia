@@ -3,9 +3,6 @@ require_once __DIR__ . '/Database.php';
 
 class OrdemServicoModel {
     
-    /**
-     * Lista todas as ordens de serviço do banco de dados
-     */
     public static function listarTodas() {
         $pdo = Database::conectar();
         $stmt = $pdo->prepare("SELECT * FROM ordens_servico ORDER BY id DESC");
@@ -13,9 +10,6 @@ class OrdemServicoModel {
         return $stmt->fetchAll();
     }
 
-    /**
-     * Busca uma ordem de serviço por ID de forma segura (parametrizada)
-     */
     public static function buscarPorId($id) {
         $pdo = Database::conectar();
         $stmt = $pdo->prepare("SELECT * FROM ordens_servico WHERE id = :id");
@@ -23,9 +17,6 @@ class OrdemServicoModel {
         return $stmt->fetch();
     }
 
-    /**
-     * Cadastra uma nova ordem de serviço utilizando prepared statements
-     */
     public static function criar($cliente_id, $equipamento_id, $descricao_defeito, $tecnico_id = null) {
         $pdo = Database::conectar();
         $stmt = $pdo->prepare("
@@ -42,15 +33,37 @@ class OrdemServicoModel {
     }
 
     /**
-     * Atualiza o status de uma ordem de serviço de forma parametrizada
+     * Finaliza uma Ordem de Serviço utilizando transação ACID (beginTransaction, commit, rollback)
      */
-    public static function atualizarStatus($id, $status) {
+    public static function concluirOsComTransacao($id, $valor_servico) {
         $pdo = Database::conectar();
-        $stmt = $pdo->prepare("UPDATE ordens_servico SET status = :status WHERE id = :id");
-        return $stmt->execute([
-            'status' => $status,
-            'id' => $id
-        ]);
+        
+        try {
+            // Inicia a transação ACID
+            $pdo->beginTransaction();
+
+            $stmt = $pdo->prepare("
+                UPDATE ordens_servico 
+                SET status = 'CONCLUIDA', valor_servico = :valor_servico 
+                WHERE id = :id
+            ");
+            
+            $stmt->execute([
+                'valor_servico' => $valor_servico,
+                'id' => $id
+            ]);
+
+            // Confirma a transação se tudo ocorrer bem
+            $pdo->commit();
+            return true;
+
+        } catch (Exception $e) {
+            // Reverte a transação em caso de qualquer falha
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw new Exception("Erro ao concluir OS (transação revertida): " . $e->getMessage());
+        }
     }
 }
 ?>
