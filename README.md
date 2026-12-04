@@ -20,3 +20,7 @@ Para visualizar e testar o TechOS no seu ambiente local:
 2. Copie a pasta do projeto para o diretório `htdocs` do XAMPP (`C:/xampp/htdocs/techos-leticia`).
 3. Acesse o sistema no navegador através do link:
    `http://localhost/techos-Letícia-Borges/techos-leticia/src/views/index.php`
+
+## 🧪 Testes Automatizados
+O projeto conta com uma suíte de testes de integração na pasta `tests/` para validar o comportamento dos endpoints da API e os códigos de status HTTP.
+- **Execução:** Os testes podem ser rodados diretamente através do ambiente PHP local apontando para a rota de testes ou via script CLI.
