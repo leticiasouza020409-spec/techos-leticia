@@ -1,0 +1,14 @@
+{
+    "name": "techos/techos-sistema",
+    "description": "Sistema de Gestao de Ordens de Servico - TechOS",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Letícia Borges",
+            "email": "leticia.borges@estudante.senai.br"
+        }
+    ],
+    "require": {
+        "vlucas/phpdotenv": "^5.6"
+    }
+}
