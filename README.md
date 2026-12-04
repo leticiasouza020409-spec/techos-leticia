@@ -24,3 +24,6 @@ Para visualizar e testar o TechOS no seu ambiente local:
 ## 🧪 Testes Automatizados
 O projeto conta com uma suíte de testes de integração na pasta `tests/` para validar o comportamento dos endpoints da API e os códigos de status HTTP.
 - **Execução:** Os testes podem ser rodados diretamente através do ambiente PHP local apontando para a rota de testes ou via script CLI.
+
+## 🚀 Status da Release v3.0-integracao
+- **Bloco 3 Concluído:** API RESTful completa com verbos HTTP, autenticação segura via criptografia e tokens, testes de integração automatizados, configuração de CORS para múltiplos clientes e fluxo E2E validado.
