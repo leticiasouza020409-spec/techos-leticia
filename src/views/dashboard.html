@@ -3,27 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechOS - Dashboard</title>
+    <title>TechOS - Dashboard Modular</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="dashboard-grid">
+    <div class="dashboard-grid" id="dashboard-container">
         <header class="card" style="grid-column: 1 / -1;">
             <h1>Dashboard — Visão Geral</h1>
-            <p>Bem-vindo ao painel de controle do TechOS.</p>
+            <p>Painel de controle modularizado com ES Modules.</p>
         </header>
-        <section class="card">
-            <h2>OS Abertas</h2>
-            <p style="font-size: 2rem; font-weight: bold; color: var(--primary);">12</p>
-        </section>
-        <section class="card">
-            <h2>Em Andamento</h2>
-            <p style="font-size: 2rem; font-weight: bold; color: #d97706;">5</p>
-        </section>
-        <section class="card">
-            <h2>Concluídas</h2>
-            <p style="font-size: 2rem; font-weight: bold; color: #16a34a;">38</p>
-        </section>
+        
+        <!-- Container onde os cards serão injetados via componente JS -->
+        <div id="dashboard-cards" style="display: contents;"></div>
     </div>
+
+    <!-- Script principal carregado como Módulo ES6 -->
+    <script type="module" src="js/dashboardApp.js"></script>
 </body>
 </html>
