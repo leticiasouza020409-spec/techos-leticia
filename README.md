@@ -1,3 +1,5 @@
+[![TechOS CI Pipeline](https://github.com/leticiasouza020409-spec/techos-leticia/actions/workflows/ci.yml/badge.svg)](https://github.com/leticiasouza020409-spec/techos-leticia/actions)
+
 # Sistema TechOS - Gestão de Ordens de Serviço
 
 - **Aluno(a):** Letícia Borges
