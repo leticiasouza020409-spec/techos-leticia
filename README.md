@@ -13,3 +13,10 @@ O sistema utiliza uma arquitetura cliente-servidor em 3 camadas desacopladas:
 ![Arquitetura TechOS](docs/arquitetura-techos.png)
 ## 🚀 Status da Release v2.0-estrutura
 - **Bloco 2 Concluído:** Arquitetura MVC implementada, POO com Herança e Polimorfismo, Padrões Singleton e Factory configurados, e gerenciamento de dependências via Composer.
+
+## 🖥️ Como Executar Localmente (XAMPP)
+Para visualizar e testar o TechOS no seu ambiente local:
+1. Certifique-se de que o **Apache** e o **MySQL** estão ativos no painel de controle do **XAMPP**.
+2. Copie a pasta do projeto para o diretório `htdocs` do XAMPP (`C:/xampp/htdocs/techos-leticia`).
+3. Acesse o sistema no navegador através do link:
+   `http://localhost/techos-Letícia-Borges/techos-leticia/src/views/index.php`
