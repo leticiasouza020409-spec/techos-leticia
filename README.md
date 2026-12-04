@@ -1,3 +1,6 @@
+# 🌐 TechOS — Sistema de Ordens de Serviço (Produção)
+**URL Pública de Acesso (HTTPS):** [https://techos-leticia.onrender.com](https://techos-leticia.onrender.com)
+
 [![TechOS CI Pipeline](https://github.com/leticiasouza020409-spec/techos-leticia/actions/workflows/ci.yml/badge.svg)](https://github.com/leticiasouza020409-spec/techos-leticia/actions)
 
 # Sistema TechOS - Gestão de Ordens de Serviço
