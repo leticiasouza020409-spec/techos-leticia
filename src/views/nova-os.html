@@ -5,14 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechOS - Nova Ordem de Serviço</title>
     <link rel="stylesheet" href="css/style.css">
+    <!-- SweetAlert2 CDN para alertas visuais amigáveis -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
     <main class="container" style="max-width: 600px;">
         <h1>Abrir Nova Ordem de Serviço</h1>
-        <form action="#" method="POST">
+        <form id="formOS">
             <div class="form-group">
-                <label for="cliente">Cliente</label>
-                <input type="text" id="cliente" name="cliente" required placeholder="Nome do Cliente">
+                <label for="cliente">Nome do Cliente</label>
+                <input type="text" id="cliente" name="cliente" required placeholder="Nome completo">
+            </div>
+            <div class="form-group">
+                <label for="telefone">Telefone de Contato</label>
+                <input type="text" id="telefone" name="telefone" required placeholder="(81) 98888-8888" maxlength="15">
             </div>
             <div class="form-group">
                 <label for="equipamento">Equipamento</label>
@@ -25,5 +31,40 @@
             <button type="submit">Cadastrar Ordem de Serviço</button>
         </form>
     </main>
+
+    <script>
+        // Aplicação de máscara dinâmica para telefone
+        const telInput = document.getElementById('telefone');
+        telInput.addEventListener('input', (e) => {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length > 11) v = v.slice(0, 11);
+            
+            if (v.length > 6) {
+                v = v.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+            } else if (v.length > 2) {
+                v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+            } else if (v.length > 0) {
+                v = v.replace(/^(\d*)/, '($1');
+            }
+            e.target.value = v;
+        });
+
+        // Intercepta o envio do formulário para exibir alerta amigável com SweetAlert2
+        const form = document.getElementById('formOS');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            Swal.fire({
+                title: 'Sucesso!',
+                text: 'Ordem de serviço cadastrada com sucesso.',
+                icon: 'success',
+                confirmButtonText: 'OK'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.reset();
+                }
+            });
+        });
+    </script>
 </body>
 </html>
