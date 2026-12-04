@@ -1,0 +1,27 @@
+{
+    "info": {
+        "name": "TechOS API RESTful",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Listar Ordens de Serviço",
+            "request": {
+                "method": "GET",
+                "url": "http://localhost/techos-leticia/src/routes/api/api.php/os"
+            }
+        },
+        {
+            "name": "Criar Ordem de Serviço",
+            "request": {
+                "method": "POST",
+                "header": [{"key": "Content-Type", "value": "application/json"}],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"cliente\": \"Carlos Eduardo\",\n  \"equipamento\": \"Notebook Lenovo\"\n}"
+                },
+                "url": "http://localhost/techos-leticia/src/routes/api/api.php/os"
+            }
+        }
+    ]
+}
