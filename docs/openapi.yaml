@@ -1,0 +1,41 @@
+openapi: 3.0.0
+info:
+  title: TechOS API - Documentação Oficial
+  description: API RESTful desenvolvida para o sistema de Gestão de Ordens de Serviço (TechOS).
+  version: 1.0.0
+servers:
+  - url: http://localhost/techos-leticia/src/routes/api/api.php
+    description: Servidor Local (XAMPP)
+paths:
+  /os:
+    get:
+      summary: Lista todas as Ordens de Serviço
+      responses:
+        '200':
+          description: Lista retornada com sucesso no envelope JSON padronizado.
+    post:
+      summary: Cadastra uma nova Ordem de Serviço
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                cliente_id:
+                  type: integer
+                equipamento_id:
+                  type: integer
+                descricao_defeito:
+                  type: string
+      responses:
+        '201':
+          description: Ordem de Serviço criada com sucesso.
+  /login:
+    post:
+      summary: Autenticação de usuário e emissão de Token JWT
+      responses:
+        '200':
+          description: Login bem-sucedido com retorno do token.
+        '401':
+          description: Credenciais inválidas.
